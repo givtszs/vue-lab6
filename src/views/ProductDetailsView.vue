@@ -31,9 +31,7 @@ const fetchProduct = async () => {
   }
 };
 
-onMounted(() => {
-  fetchProduct();
-});
+fetchProduct();
 </script>
 
 <template>

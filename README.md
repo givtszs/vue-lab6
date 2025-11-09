@@ -1,3 +1,10 @@
+# Credentials to test login
+
+```
+email: ivan.havrysh@example.com
+password: very1secure2password3
+```
+
 # lab3-ex
 
 This template should help get you started developing with Vue 3 in Vite.

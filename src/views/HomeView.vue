@@ -17,9 +17,7 @@ const fetchCategories = async () => {
         loading.value = false;
     }
 };
-onMounted(() => {
-    fetchCategories();
-})
+fetchCategories();
 </script>
 
 <template>

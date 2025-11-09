@@ -1,7 +1,7 @@
 import type {AxiosInstance} from "axios";
-import type {User, UserUpdate, UserCreate} from "@/types";
+import type {User, UserUpdate, UserCreate, LoginResponse} from "@/types";
 import type {Createable, Deleteable, Readable, Updateable} from "@/services/types";
-import {UserModel} from "@/models/product.model";
+import {UserModel} from "@/models/user.model";
 
 export class UsersService implements Readable<User>, Createable<User>, Updateable<User>, Deleteable<Number> {
 
@@ -57,5 +57,27 @@ export class UsersService implements Readable<User>, Createable<User>, Updateabl
         const response = await this.httpClient.delete<User>(`/users/${id}`);
 
         return response.status;
+    }
+
+    /**
+     * Login user
+     * @param credentials
+     */
+    async login(credentials: { email: string; password: string }): Promise<LoginResponse> {
+        const response = await this.httpClient.post<LoginResponse>('/auth/login', credentials);
+
+        return {
+            access_token: response.data.access_token,
+        };
+    }
+
+    async profile(token: string): Promise<User> {
+        const response = await this.httpClient.get<User>('/auth/profile', {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+
+        return new UserModel(response.data);
     }
 }

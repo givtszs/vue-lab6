@@ -1,8 +1,7 @@
-import {CategoriesService} from "@/services/categories.service";
-
 import httpClient from "@/utils/http-client";
+import {CategoriesService} from "@/services/categories.service";
 import {ProductsService} from "@/services/products.service";
-import type {UsersService} from "@/services/users.service";
+import {UsersService} from "@/services/users.service";
 
 
 class ServiceProvider {

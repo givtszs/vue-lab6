@@ -45,3 +45,7 @@ export interface UserCreate {
 export interface UserUpdate extends UserCreate {
     role: string
 }
+
+export interface LoginResponse {
+    access_token: string;
+}

@@ -47,6 +47,22 @@
                             About
                         </RouterLink>
                     </li>
+                    <li v-if="!auth.isAuthenticated">
+                        <RouterLink
+                          :to="{ name: 'login' }"
+                          class="block py-2 px-3 text-blue-600 rounded hover:bg-gray-100"
+                        >
+                            Login
+                        </RouterLink>
+                    </li>
+                    <li v-else>
+                        <button
+                          @click="handleLogout"
+                          class="block py-2 px-3 text-red-600 rounded hover:bg-gray-100"
+                        >
+                            Logout
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -54,4 +70,14 @@
 </template>
 <script setup lang="ts">
 import {RouterLink} from "vue-router";
+import { useAuthStore } from '@/stores/auth';
+import { useRouter } from 'vue-router';
+
+const auth = useAuthStore();
+const router = useRouter();
+
+const handleLogout = () => {
+  auth.logout();
+  router.push({ name: 'home' });
+};
 </script>

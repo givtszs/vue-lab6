@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {onMounted, ref} from "vue";
+import {ref} from "vue";
 import type {Product} from "@/types";
 import serviceProvider from "@/services";
 import ProductWrapper from "@/components/product/ProductWrapper.vue";
@@ -21,9 +21,7 @@ const fetchProducts = async () => {
     }
 };
 
-onMounted(() => {
-    fetchProducts();
-})
+fetchProducts();
 </script>
 
 <template>
